@@ -1,12 +1,12 @@
 [package]
-name = "perceptual-simhash"
+name = "simhash"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.90"
 description = "Rust implementation of 64-bit SimHash over overlapping word trigrams."
 license = "AGPL-3.0-or-later"
-repository = "https://github.com/3esmit/perceptual-simhash"
+repository = "https://github.com/3esmit/rust-simhash"
 
 [dependencies]
 blake2 = "0.10"
-perceptual-core = { git = "https://github.com/3esmit/perceptual-core.git", rev = "af263ec2d75f7cc13195be66c73bb2b6fdaedf9e", features = ["text"] }
+perceptual-core = { git = "https://github.com/3esmit/perceptual-core.git", branch = "release/0.1", version = "0.1.1", features = ["text"] }
