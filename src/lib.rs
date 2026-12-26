@@ -28,3 +28,10 @@ fn ignores_short_and_normalizes_unicode_text() {
     assert!(key.is_some());
     assert_eq!(key, hash(&"ação strasse cafe\u{301} 123 ".repeat(14)));
 }
+
+#[test]
+fn uses_unicode_16_for_word_boundaries_and_normalization() {
+    assert!(hash("a b \u{a7f1}").is_none());
+    assert!(hash("a b \u{1c89}").is_some());
+    assert_eq!(hash("a b \u{1c89}"), hash("a b \u{1c8a}"));
+}
