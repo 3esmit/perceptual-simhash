@@ -4,7 +4,11 @@ Version 0.1.0
 
 Rust implementation of 64-bit SimHash over overlapping word trigrams.
 
-[**Benchmark results**](#performance) · **15.53× to 34.78× speedup** over the reference across 4 inputs. Rust used **93.56% to 97.12% less time** per call. All 4 outputs matched.
+| Reference | Median time saved | Speedup range | Rust faster | Exact matches |
+| --- | ---: | ---: | ---: | ---: |
+| Python 3.14 | **95.80%** | 15.53×–34.78× | 4/4 | 4/4 |
+
+Each case counts equally in the median. [See per-input timings and resource use](#performance).
 
 ## Usage
 
@@ -30,7 +34,7 @@ Text preparation uses Unicode 16.0 for NFKC, case folding and word categories, m
 
 ## Performance
 
-Times are medians per call. **Time vs. reference** shows the percentage of time saved or added. **Speedup** is reference time divided by Rust time. Values above 1× favor Rust.
+Times are medians per call. Time saved is the difference between the reference and Rust times divided by the reference time. Speedup is the reference time divided by the Rust time. Values above 1× favor Rust.
 
 ### `hash` vs. Python 3.14
 
@@ -135,7 +139,7 @@ Rust feeds borrowed word slices and separators directly into each trigram digest
 
 ### Core dependency
 
-Cargo fetches `perceptual-core` with the `text` feature. MinHash and SimHash share its Unicode tables for normalization, case folding and word boundaries.
+Cargo fetches `perceptual-core` with the `text` feature. MinHash and SimHash share its Unicode tables for normalization, case folding and word boundaries. Cargo selects a compatible version from the `release/0.1` branch. If your application stores signatures, keep its `Cargo.lock` under version control and check existing signatures before updating dependencies.
 
 **Compatibility.** The suite checks all 64 bits and the absence of a result for short inputs. All 105,494 cases match the reference. They include 99,825 sequences from the five columns of the Unicode 16 normalization suite, each embedded in a word context. A separate check covers every Unicode scalar in four contexts for a total of 4,448,256 word preparation checks.
 
